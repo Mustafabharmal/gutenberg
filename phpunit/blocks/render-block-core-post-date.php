@@ -213,4 +213,37 @@ class Test_Render_Block_Core_Post_Date extends WP_UnitTestCase {
 		$output = $block->render();
 		$this->assertSame( '', $output );
 	}
+
+	/**
+	 * @covers ::render_block_core_post_date
+	 */
+	public function test_render_unmodified_post_with_publish_date_fallback() {
+		$this->update_post_modified( self::$post_id, '2025-07-05 00:00:00' );
+
+		$block = new WP_Block(
+			array(
+				'blockName' => 'core/post-date',
+				'attrs'     => array(
+					'showPublishDateFallback' => true,
+					'metadata'                => array(
+						'bindings' => array(
+							'datetime' => array(
+								'source' => 'core/post-data',
+								'args'   => array( 'field' => 'modified' ),
+							),
+						),
+					),
+				),
+			),
+			array(
+				'postId' => self::$post_id,
+			)
+		);
+
+		$this->assertStringContainsString( get_the_date( 'c', self::$post_id ), $block->render() );
+
+		// The modified date takes precedence once the post has been modified.
+		$this->update_post_modified( self::$post_id, '2025-07-10 00:00:00' );
+		$this->assertStringContainsString( get_the_modified_date( 'c', self::$post_id ), $block->render() );
+	}
 }

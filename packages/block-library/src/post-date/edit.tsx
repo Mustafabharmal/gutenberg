@@ -45,7 +45,7 @@ export default function PostDateEdit(
 		name,
 	} = props;
 	useDeprecatedTextAlign( props );
-	const { datetime, format, isLink } = attributes;
+	const { datetime, format, isLink, showPublishDateFallback } = attributes;
 	const blockProps = useBlockProps();
 	const dropdownMenuProps = useToolsPanelDropdownMenuProps();
 
@@ -198,6 +198,7 @@ export default function PostDateEdit(
 							datetime: undefined,
 							format: undefined,
 							isLink: false,
+							showPublishDateFallback: false,
 						} );
 					} }
 					dropdownMenuProps={ dropdownMenuProps }
@@ -248,6 +249,31 @@ export default function PostDateEdit(
 							checked={ isLink }
 						/>
 					</ToolsPanelItem>
+					{ activeBlockVariationName === 'post-date-modified' && (
+						<ToolsPanelItem
+							hasValue={ () => !! showPublishDateFallback }
+							label={ __( 'Show publish date if not modified' ) }
+							onDeselect={ () =>
+								setAttributes( {
+									showPublishDateFallback: false,
+								} )
+							}
+							isShownByDefault
+						>
+							<ToggleControl
+								label={ __(
+									'Show publish date if not modified'
+								) }
+								onChange={ () =>
+									setAttributes( {
+										showPublishDateFallback:
+											! showPublishDateFallback,
+									} )
+								}
+								checked={ showPublishDateFallback }
+							/>
+						</ToolsPanelItem>
+					) }
 				</ToolsPanel>
 			</InspectorControls>
 

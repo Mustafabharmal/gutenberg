@@ -17,6 +17,7 @@ _Defined via the [`attributes`](https://developer.wordpress.org/block-editor/ref
 | `datetime` | `string` | — | [Role](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-attributes/#role): `content` |
 | `format` | `string` | — | — |
 | `isLink` | `boolean` | `false` | [Role](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-attributes/#role): `content` |
+| `showPublishDateFallback` | `boolean` | `false` | — |
 
 ## Supports
 

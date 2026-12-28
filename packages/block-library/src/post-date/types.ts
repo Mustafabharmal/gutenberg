@@ -20,6 +20,7 @@ export interface PostDateAttributes extends StyledBlockAttributes {
 	datetime?: string | Date | null;
 	format?: string | null;
 	isLink?: boolean;
+	showPublishDateFallback?: boolean;
 	className?: string;
 	displayType?: string;
 	metadata?: PostDateMetadata;

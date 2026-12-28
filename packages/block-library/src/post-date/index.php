@@ -10,6 +10,7 @@
  *
  * @since 5.8.0
  * @since 6.9.0 Added `datetime` attribute and Block Bindings support.
+ * @since 7.3.0 Added `showPublishDateFallback` attribute.
  *
  * @param array    $attributes Block attributes.
  * @param string   $content    Block default content.
@@ -44,6 +45,17 @@ function render_block_core_post_date( $attributes, $content, $block ) {
 
 	if ( isset( $source_args['field'] ) && 'modified' === $source_args['field'] ) {
 		$classes[] = 'wp-block-post-date__modified-date';
+	}
+
+	// Optionally fall back to the publish date if the post hasn't been modified since it was published.
+	if (
+		empty( $attributes['datetime'] ) &&
+		! empty( $attributes['showPublishDateFallback'] ) &&
+		'core/post-data' === ( $attributes['metadata']['bindings']['datetime']['source'] ?? null ) &&
+		'modified' === ( $attributes['metadata']['bindings']['datetime']['args']['field'] ?? null )
+	) {
+		$source                 = get_block_bindings_source( 'core/post-data' );
+		$attributes['datetime'] = $source->get_value( array( 'field' => 'date' ), $block, 'datetime' );
 	}
 
 	if ( empty( $attributes['datetime'] ) ) {

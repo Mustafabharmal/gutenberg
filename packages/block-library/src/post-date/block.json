@@ -18,6 +18,10 @@
 			"type": "boolean",
 			"default": false,
 			"role": "content"
+		},
+		"showPublishDateFallback": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"usesContext": [ "postId", "postType", "queryId" ],
